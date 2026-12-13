@@ -1,8 +1,8 @@
-sbx-oc-rust-template
+# sbx-oc-rust-template
 
 A Docker sandbox (sbx) starter template for Rust 2024 Edition development powered by OpenCode (freecoderhub/sbx-oc-rust:latest).
 
-What's Included
+## What's Included
 
 • Cargo.toml & src/main.rs: Minimal Rust 2024 Edition (edition = "2024") Cargo starter crate.
 • .sbx/: Sandbox runtime specification (spec.yaml) and cross-platform launch scripts (run.sh for Linux/macOS, run.cmd for Windows).
@@ -10,7 +10,7 @@ What's Included
 • AGENTS.md: Session startup instructions.
 • RUST.md: Idiomatic Rust coding conventions and API design guidelines.
 
-Quick Start
+## Quick Start
 
 1. Create a new repository from this template via the GitHub UI (Use this template) or the GitHub CLI:bash
 gh repo create my-rust-project --template freecoder/sbx-oc-rust-template --private --clone
@@ -25,7 +25,7 @@ Use code with caution.
 Use code with caution.
 The container boots docker.io/freecoderhub/sbx-oc-rust:latest, updates Ubuntu packages, Rust, and OpenCode (logging output to /tmp/update_*.txt), and launches opencode --yolo inside your workspace.
 
-Customization
+## Customization
 
 
 1. Changing the Sandbox Timezone (e.g., Hong Kong)
@@ -89,6 +89,6 @@ sbx run \
     "$working_dir"
 Use code with caution.
 
-License
+## License
 
 MIT — see LICENSE for details.
