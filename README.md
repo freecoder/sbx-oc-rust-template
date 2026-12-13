@@ -1,13 +1,13 @@
 # sbx-oc-rust-template
 
-A Docker sandbox (`sbx`) starter template for **Rust 2024 Edition** development powered by **OpenCode** (`freecoderhub/sbx-oc-rust:latest`).
+A starter template for [Rust](https://rust-lang.org/) development using [OpenCode](https://github.com/anomalyco/opencode), securely in a [Docker sandbox](https://docs.docker.com/ai/sandboxes/get-started/) and using a rust development base image available at [Docker HUB](https://hub.docker.com/r/freecoderhub/sbx-pi-rust).
 
 ## What's Included
 
-- `Cargo.toml` & `src/main.rs` - Minimal Rust 2024 Edition (`edition = "2024"`) Cargo starter crate.
-- `.sbx/` - Sandbox runtime specification (`spec.yaml`) and cross-platform launch scripts (`run.sh` for Linux/macOS, `run.cmd` for Windows).
-- `.opencode/` - Project-level OpenCode configuration (`opencode.json`).
-- `AGENTS.md` - Session startup handshake, strict Test-Driven Development (TDD) workflow, and closed-loop `cargo fmt` / `cargo clippy` / `cargo test` rules.
+- `Cargo.toml` & `src/main.rs` - Minimal hello world example.
+- `.sbx/` - Docker sandbox specification (`spec.yaml`) and launch scripts (`run.sh` for Linux/macOS, `run.cmd` for Windows).
+- `.opencode/` - OpenCode project-level configuration placeholder (`opencode.json`).
+- `AGENTS.md` - Session startup instructions and high-level guidelines.
 - `RUST.md` - Idiomatic Rust coding conventions and API design guidelines.
 
 ## Quick Start
@@ -24,7 +24,7 @@ cd my-rust-project
 - **Linux / macOS**:
 
 ```bash
-./.sbx/run.sh
+.sbx/run.sh
 ```
 
 - **Windows**:
@@ -60,9 +60,9 @@ And update the persistent environment export at the bottom of `.sbx/spec.yaml`:
         export TZ="Asia/Hong_Kong"
 ```
 
-### 2. Adding a Local OpenAI-Compatible Model (e.g., SGLang)
+### 2. Adding a model
 
-`.opencode/opencode.json` ships empty so you can configure your preferred provider or local inference endpoint. To point OpenCode at a local SGLang server, populate `.opencode/opencode.json`:
+`.opencode/opencode.json` ships empty so you can configure your preferred provider or local inference endpoint. To point OpenCode at a local server, populate `.opencode/opencode.json`:
 
 ```json
 {
@@ -73,16 +73,16 @@ And update the persistent environment export at the bottom of `.sbx/spec.yaml`:
       "npm": "@ai-sdk/openai-compatible",
       "name": "SGLang Local",
       "options": {
-        "baseURL": "http://192.168.0",
+        "baseURL": "http://192.168.0.1:8000/v1",
         "apiKey": "n/a"
       },
       "models": {
         "Qwen/Qwen4-35B-A3B-FP8": {
-          "name": "Qwen4-35B-A3B-FP8 (500k)",
+          "name": "Qwen4-35B-A3B-FP8",
           "reasoning": true,
           "tool_call": true,
           "limit": {
-            "context": 500000,
+            "context": 128000,
             "output": 65536
           }
         }
