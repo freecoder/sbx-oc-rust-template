@@ -1,26 +1,3 @@
 {
-  "$schema": "https://opencode.ai/config.json",
-  "model": "sglang/Qwen/Qwen4-35B-A3B-FP8",
-  "provider": {
-    "sglang": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "SGLang Local",
-      "options": {
-        "baseURL": "http://192.168.0.14:8000/v1",
-        "apiKey": "n/a"
-      },
-      "models": {
-        "Qwen/Qwen4-35B-A3B-FP8": {
-          "name": "Qwen4-35B-A3B-FP8 (500k)",
-          "reasoning": true,
-          "tool_call": true,
-          "limit": {
-            "context": 500000,
-            "output": 65536
-          }
-        }
-      }
-    }
-  }
+  "$schema": "https://opencode.ai/config.json"
 }
-

@@ -18,7 +18,6 @@ trap cleanup EXIT
 # Run the sandbox command (sandbox kit as first positional arg, workspace second)
 sbx run \
     --name "$sandbox_name" \
-    --publish 0.0.0.0:4321:4321 \
     "$script_dir" \
     "$working_dir"
 
