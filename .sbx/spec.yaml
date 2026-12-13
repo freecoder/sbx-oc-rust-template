@@ -1,0 +1,39 @@
+schemaVersion: "2"
+kind: sandbox
+name: sbx-oc-rust-agent
+permissions:
+  network:
+    allow:
+      - "*"
+sandbox:
+  image: "docker.io/freecoderhub/sbx-oc-rust:latest"
+  entrypoint: ["opencode", "--yolo"]
+agentInstructions:
+  content: |
+    Inside Docker sandbox. `sudo` is passwordless for package installs.
+setup:
+  install:
+    - description: "Update Installation"
+      user: "0"
+      command: |
+        ( /usr/bin/apt-get update &&
+          /usr/bin/apt-get upgrade -y &&
+          ln -sf /usr/share/zoneinfo/UTC /etc/localtime &&
+          echo "UTC" > /etc/timezone
+        ) > /tmp/update_ubuntu.txt 2>&1    
+    - description: "Update Rust"
+      user: "1000"
+      command: /home/agent/.cargo/bin/rustup update > /tmp/update_rust.txt 2>&1
+    - description: "Update OpenCode"
+      user: "0"
+      command: npm install -g opencode-ai@latest > /tmp/update_opencode.txt 2>&1
+    - description: "Update sandbox persistence"
+      user: "0"
+      command: |
+        cat << 'FEOF' >> /etc/sandbox-persistent.sh
+        export PATH="$HOME/.local:$PATH"
+        export PATH="$HOME/.local/bin:$PATH"
+        export PATH="$HOME/.cargo/bin:$PATH"
+        export NODE_PATH="/usr/local/share/npm-global/lib/node_modules"
+        export TZ="UTC"
+        FEOF
