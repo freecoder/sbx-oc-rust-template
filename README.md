@@ -96,7 +96,7 @@ Adjust `baseURL`, the model ID, and `limit` values to match your local inference
 
 ### 3. Publishing Ports (Optional)
 
-If you build a web service inside the sandbox and need host port forwarding, pass `--publish` to `sbx run` in `.sbx/run.sh` and `.sbx/run.cmd`:
+If you build a service inside the sandbox and need host port forwarding, pass `--publish` to `sbx run` in `.sbx/run.sh` and `.sbx/run.cmd`:
 
 ```sh
 sbx run \
